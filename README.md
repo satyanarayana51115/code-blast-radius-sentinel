@@ -40,6 +40,30 @@ In enterprise codebases, a single modification in a core utility (such as `db_co
 
 ## 🏗️ Architecture & Risk Tiers
 
+### 📂 Project Folder Structure
+```text
+code-blast-radius-sentinel/
+├── assets/                     # Streamlit UI & Pytest audit proof screenshots
+├── sample_repo/                # Target enterprise codebase under audit
+│   ├── db_connector.py         # Core DB layer (CRITICAL blast tier)
+│   ├── auth_service.py         # Token verification (MEDIUM blast tier)
+│   ├── pricing_engine.py       # Pricing rules engine (MEDIUM blast tier)
+│   ├── order_processor.py      # Order orchestration (LOW blast tier)
+│   └── api_gateway.py          # Edge checkout handler (LOW blast tier)
+├── src/                        # Core Sentinel Engine & FastAPI
+│   ├── blast_engine.py         # Python AST parser + NetworkX DiGraph analyzer
+│   └── main.py                 # FastAPI endpoints (/health, /modules, /simulate-change)
+├── tests/                      # Automated SDET Pytest suite
+│   └── test_blast_radius.py    # 4 deterministic blast-tier & 404 verification tests
+├── dashboard.py                # Streamlit Dark-Mode Telemetry Dashboard
+├── pytest.ini                  # Pytest configuration & HTML report settings
+├── requirements.txt            # Pinned Python dependencies
+├── .gitattributes              # Clean Python language repo classification
+└── README.md                   # Project documentation
+```
+
+## 🚦 Risk Tier Classification
+
 * **CRITICAL (`>= 70%` Blast Radius):** Core infrastructure or shared database connectors. Requires full downstream regression execution.
 
 * **MEDIUM (`30% - 69%` Blast Radius):** Mid-tier domain engines (`pricing_engine.py`, `auth_service.py`).
