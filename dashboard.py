@@ -183,18 +183,31 @@ st.markdown(
 engine = CodeBlastRadiusEngine(repo_dir="sample_repo")
 modules = engine.get_all_modules()
 
-default_idx = (
-    modules.index("sample_repo.db_connector")
-    if "sample_repo.db_connector" in modules
-    else 0
-)
-
+# పేజీ ఓపెన్ చేయగానే ఏదీ సెలెక్ట్ కాకుండా బ్లాంక్‌గా (Placeholder) రావడానికి:
 selected_module = st.selectbox(
     "TARGET FILE / MODULE TO SIMULATE CHANGE:",
     options=modules,
-    index=default_idx,
+    index=None,
+    placeholder="-- Select a Python file to simulate Blast Radius --",
 )
 
+if selected_module is None:
+    st.markdown(
+        """
+        <div class="list-box" style="text-align:center; padding: 3rem; margin-top: 1.5rem; border: 2px dashed #d4af37;">
+            <span style="color:#d4af37; font-size:1.5rem; font-weight:800;">
+                👆 Ready to Audit
+            </span><br><br>
+            <span style="color:#ffffff; font-size:1.2rem;">
+                Select a module from the dropdown above to calculate its live Blast Radius &amp; Pytest Targets.
+            </span>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+    st.stop()
+
+# మీరు ఏదైనా ఫైల్ సెలెక్ట్ చేసిన వెంటనే ఇక్కడి నుండి కింది కోడ్ ఆటోమేటిక్‌గా రన్ అవుతుంది:
 report = engine.calculate_blast_radius(selected_module)
 
 risk_color = (
